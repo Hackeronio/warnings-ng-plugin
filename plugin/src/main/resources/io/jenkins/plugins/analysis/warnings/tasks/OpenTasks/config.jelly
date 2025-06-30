@@ -1,0 +1,34 @@
+<?jelly escape-by-default='true'?>
+<j:jelly xmlns:j="jelly:core" xmlns:f="/lib/form" xmlns:i="/issues">
+
+  <f:entry title="${%Files to scan}" field="includePattern"
+           description="${%description.files('https://ant.apache.org/manual/Types/fileset.html')}">
+    <f:textbox/>
+  </f:entry>
+  <f:entry title="${%Files to exclude}" field="excludePattern"
+           description="${%description.exclude.files('https://ant.apache.org/manual/Types/fileset.html')}">
+    <f:textbox/>
+  </f:entry>
+  <f:entry title="${%High Priority Tasks Tags}" field="highTags">
+    <f:textbox/>
+  </f:entry>
+  <f:entry title="${%Normal Priority Tasks Tags}" field="normalTags">
+    <f:textbox/>
+  </f:entry>
+  <f:entry title="${%Low Priority Tasks Tags}" field="lowTags" description="${%description.tags}">
+    <f:textbox/>
+  </f:entry>
+  <f:entry field="ignoreCase">
+    <f:checkbox title="${%description.ignoreCase}"/>
+  </f:entry>
+  <f:entry field="isRegularExpression">
+    <f:checkbox title="${%description.asRegexp}"/>
+  </f:entry>
+  <f:entry title="${%Test the tags}" field="example" description="${%description.example}">
+    <f:textarea/>
+  </f:entry>
+
+  <i:tool-defaults/>
+
+
+</j:jelly>

@@ -1,0 +1,33 @@
+<?jelly escape-by-default='true'?>
+<j:jelly xmlns:j="jelly:core" xmlns:st="jelly:stapler" xmlns:bs="/bootstrap5">
+
+  <st:header name="Content-Type" value="text/html;charset=UTF-8"/>
+
+  <bs:page it="${it}">
+
+    <st:adjunct includes="io.jenkins.plugins.echarts"/>
+    <link rel="stylesheet" href="${resURL}/plugin/warnings-ng/css/custom-style.css"/>
+
+    <j:set var="i" value="${it.issues}"/>
+
+    <j:choose>
+      <j:when test="${i.isNotEmpty()}">
+
+        <st:include page="filled.jelly"/>
+
+      </j:when>
+      <j:otherwise>
+
+        <st:include page="empty.jelly"/>
+
+      </j:otherwise>
+
+    </j:choose>
+
+
+    <st:bind var="proxy" value="${it}" />
+    <st:adjunct includes="io.jenkins.plugins.analysis.core.model.IssuesDetail.issues-detail"/>
+
+  </bs:page>
+
+</j:jelly>
